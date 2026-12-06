@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="card">
+  {% if user.image_filename %}
+    <img class="avatar"
+         src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+         alt="Profile picture of {{ user.display_name }}">
+  {% else %}
+    <div class="avatar placeholder">{{ user.display_name[:1]|upper }}</div>
+  {% endif %}
+  <h2>{{ user.display_name }}</h2>
+  <p class="hint">@{{ user.username }}</p>
+  <a class="btn" href="{{ url_for('profile') }}">Edit profile</a>
+</div>
+{% endblock %}

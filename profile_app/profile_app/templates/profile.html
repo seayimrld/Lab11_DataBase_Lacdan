@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<h1>Edit profile</h1>
+<form class="card" method="POST" action="{{ url_for('profile') }}" enctype="multipart/form-data">
+  <label for="display_name">Display name</label>
+  <input type="text" id="display_name" name="display_name" value="{{ user.display_name }}" required>
+
+  <label for="profile_image">Profile picture</label>
+  <input type="file" id="profile_image" name="profile_image" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+  <p class="hint">Allowed: .jpg, .jpeg, .png (max 2 MB). Leave empty to keep your current picture.</p>
+
+  <button type="submit">Save changes</button>
+</form>
+{% endblock %}
